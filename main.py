@@ -1,11 +1,14 @@
 import os
 
-EXCUSE = "Sorry I'm late — my barber's clippers died halfway, and I refused to arrive looking like a before-and-after photo."
+SETUP = "Sorry I'm late — my barber's clippers died halfway,"
+PUNCHLINE = "and I refused to arrive looking like a before-and-after photo."
+EXCUSE = " ".join([SETUP, PUNCHLINE])
 
 
 def write_entry():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    target = os.path.join("/output", "entry.txt")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8") as handle:
         handle.write(EXCUSE + "\n")
 
 
